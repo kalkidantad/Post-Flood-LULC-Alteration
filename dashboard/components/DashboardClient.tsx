@@ -78,24 +78,6 @@ export default function DashboardClient({
   const [showLimeSamples, setShowLimeSamples] = useState(true);
 
   useEffect(() => {
-    // #region agent log
-    fetch("http://127.0.0.1:7656/ingest/fa884f89-22ac-4292-bdf2-1e77989dda3a", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "c4750a" },
-      body: JSON.stringify({
-        sessionId: "c4750a",
-        runId: "pre-fix",
-        hypothesisId: "C",
-        location: "DashboardClient.tsx:mount",
-        message: "Client hydrated — DashboardClient mounted",
-        data: { mapMode, period, dataSource: config.dataSource },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  }, []);
-
-  useEffect(() => {
     setLayerVisible(layersForPeriod(period));
   }, [period]);
 

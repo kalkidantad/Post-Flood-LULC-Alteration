@@ -1,0 +1,11 @@
+{
+  "name": "terratrace-post-flood-lulc",
+  "private": true,
+  "description": "SPARK 4.0 Nepal EO Hackathon — TerraTrace dashboard and GEE pipeline",
+  "scripts": {
+    "dev": "npm run dev:clean --prefix dashboard",
+    "build": "npm run build --prefix dashboard",
+    "start": "npm run start --prefix dashboard",
+    "install:dashboard": "npm install --prefix dashboard"
+  }
+}

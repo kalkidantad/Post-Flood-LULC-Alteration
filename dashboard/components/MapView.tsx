@@ -166,28 +166,6 @@ export default function MapView({
     Object.fromEntries(stats.classes.map((c) => [c.id, true]))
   );
 
-  useEffect(() => {
-    // #region agent log
-    fetch("http://127.0.0.1:7656/ingest/fa884f89-22ac-4292-bdf2-1e77989dda3a", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "c4750a" },
-      body: JSON.stringify({
-        sessionId: "c4750a",
-        runId: "pre-fix",
-        hypothesisId: "C",
-        location: "MapView.tsx:mount",
-        message: "MapView mounted successfully",
-        data: {
-          isReal: config.dataSource === "real",
-          center: config.mapCenter,
-          runId: "map-height-fix",
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  }, [config.dataSource, config.mapCenter]);
-
   const center = useMemo(
     (): [number, number] => [
       safeCoord(config.mapCenter?.[0], 27.88),
