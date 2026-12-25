@@ -58,7 +58,11 @@ Or from `dashboard/`: `npm install` then `npm run dev:clean`.
 
 Open [http://localhost:3000](http://localhost:3000).
 
-If you see `Cannot find module './NNN.js'` or a blank unstyled page, stop the server and run `npm run dev` from the **repo root** (or `npm run dev:clean` inside `dashboard/`).
+If you see `Cannot find module './NNN.js'`, `Cannot read properties of undefined (reading 'call')`, or a blank unstyled page:
+
+1. Stop all Node servers on port 3000 (`pkill -f "next dev"` or close the terminal).
+2. Run `npm run dev` from the **repo root** (runs `dev:clean` automatically).
+3. For a stable demo, use production mode: `cd dashboard && npm run build && npm run start`.
 
 ---
 

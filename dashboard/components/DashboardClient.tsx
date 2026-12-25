@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import AppShell from "./AppShell";
 import HeroBanner from "./HeroBanner";
 import KPICards from "./KPICards";
-import MapInsightsSection from "./MapInsightsSection";
 import TimeComparison from "./TimeComparison";
 import { defaultMlComparison } from "@/lib/chartDefaults";
 import { inspectPixel } from "@/lib/pixelInspect";
@@ -20,7 +19,7 @@ import type {
   TimePeriod,
 } from "@/lib/types";
 
-const MapView = dynamic(() => import("./MapView"), {
+const MapPanel = dynamic(() => import("./MapPanel"), {
   ssr: false,
   loading: () => (
     <div className="map-shell flex items-center justify-center text-sm text-white/60">
@@ -29,12 +28,10 @@ const MapView = dynamic(() => import("./MapView"), {
   ),
 });
 
-const SwipeMapView = dynamic(() => import("./SwipeMapView"), {
+const MapInsightsSection = dynamic(() => import("./MapInsightsSection"), {
   ssr: false,
   loading: () => (
-    <div className="map-shell flex items-center justify-center text-sm text-white/60">
-      Loading swipe compare…
-    </div>
+    <div className="py-12 text-center text-sm text-white/50">Loading insights…</div>
   ),
 });
 
@@ -116,26 +113,18 @@ export default function DashboardClient({
         />
 
         <section className="map-shell w-full overflow-hidden rounded-3xl">
-          {mapMode === "swipe" ? (
-            <SwipeMapView
-              config={config}
-              stats={stats}
-              onPixelInspect={handlePixelInspect}
-              inspectMarker={inspectMarker}
-            />
-          ) : (
-            <MapView
-              config={config}
-              stats={stats}
-              limeSamples={lime?.local ?? []}
-              layerVisible={layerVisible}
-              onLayerVisibleChange={setLayerVisible}
-              onPixelInspect={handlePixelInspect}
-              inspectMarker={inspectMarker}
-              showLimeSamples={showLimeSamples}
-              onToggleLimeSamples={() => setShowLimeSamples((v) => !v)}
-            />
-          )}
+          <MapPanel
+            mode={mapMode}
+            config={config}
+            stats={stats}
+            limeSamples={lime?.local ?? []}
+            layerVisible={layerVisible}
+            onLayerVisibleChange={setLayerVisible}
+            onPixelInspect={handlePixelInspect}
+            inspectMarker={inspectMarker}
+            showLimeSamples={showLimeSamples}
+            onToggleLimeSamples={() => setShowLimeSamples((v) => !v)}
+          />
         </section>
 
         <MapInsightsSection
