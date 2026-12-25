@@ -1,13 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import AppShell from "./AppShell";
-import ChartSlideshow from "./ChartSlideshow";
 import HeroBanner from "./HeroBanner";
 import InundationInsightPanel from "./InundationInsightPanel";
 import { LimeGlobalChart, LimeLocalChart } from "./LimeChart";
 import MlAgreementPanel from "./MlAgreementPanel";
-import XAIChart from "./XAIChart";
 import { defaultMlComparison } from "@/lib/chartDefaults";
 import type {
   ChangeStats,
@@ -15,6 +14,9 @@ import type {
   FeatureImportance,
   LimeExplanations,
 } from "@/lib/types";
+
+const ChartSlideshow = dynamic(() => import("./ChartSlideshow"), { ssr: false });
+const XAIChart = dynamic(() => import("./XAIChart"), { ssr: false });
 
 interface XAIPageClientProps {
   config: DashboardConfig;

@@ -1,14 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import AppShell from "./AppShell";
-import AreaChartsPanel from "./AreaChartsPanel";
 import HeroBanner from "./HeroBanner";
 import KPICards from "./KPICards";
 import LULCTransformationPanel from "./LULCTransformationPanel";
 import StatsPanel from "./StatsPanel";
 import { defaultCharts } from "@/lib/chartDefaults";
 import type { ChangeStats, DashboardConfig, LimeExplanations } from "@/lib/types";
+
+const AreaChartsPanel = dynamic(() => import("./AreaChartsPanel"), { ssr: false });
 
 interface AreaStatisticsPageClientProps {
   config: DashboardConfig;

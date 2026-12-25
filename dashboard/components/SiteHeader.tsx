@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
 import type { DashboardConfig } from "@/lib/types";
 
 const NAV_ITEMS = [
@@ -22,24 +21,6 @@ interface SiteHeaderProps {
 export default function SiteHeader({ config }: SiteHeaderProps) {
   const pathname = usePathname();
   const brand = config.brand ?? "TerraTrace";
-
-  useEffect(() => {
-    // #region agent log
-    fetch("http://127.0.0.1:7656/ingest/fa884f89-22ac-4292-bdf2-1e77989dda3a", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "c4750a" },
-      body: JSON.stringify({
-        sessionId: "c4750a",
-        runId: "header-hero-fix",
-        hypothesisId: "A",
-        location: "SiteHeader.tsx:mount",
-        message: "SiteHeader mounted",
-        data: { pathname, brand },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  }, [pathname, brand]);
 
   return (
     <header className="sticky top-0 z-50 bg-black/90 px-6 py-4 backdrop-blur-md">
